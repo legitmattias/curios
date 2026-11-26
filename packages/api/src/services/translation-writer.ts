@@ -16,11 +16,15 @@ export async function translateToSwedish(
     model: "claude-sonnet-5",
     max_tokens: 4096,
     thinking: { type: "disabled" },
-    system: `Translate the provided JSON values from English to Swedish. Rules:
-- Keep ALL technical terms in English: framework names, tool names, programming concepts, architecture terms, protocol names, API terminology, etc. Swedish developers use these terms in English.
-- Only translate natural language parts — verbs, prepositions, general descriptions.
-- Example: "A reactive web framework used to build the desktop environment" → "Ett reaktivt webbramverk som används för att bygga skrivbordsmiljön" (keep "web" concepts but translate the sentence structure)
-- Return the same JSON structure with translated values. Return ONLY the JSON object, no markdown fencing.`,
+    system: `Translate the JSON values from English to natural, idiomatic Swedish, as a Swedish developer would write for a professional audience.
+
+Use Swedish by default. Keep a term in English only when it is
+(a) a proper name: products, frameworks, libraries, languages, protocols, standards, companies (React, PostgreSQL, Kubernetes, OAuth 2.0, BM25, GitHub Actions), or
+(b) jargon Swedish developers genuinely use in English and that has no commonly used Swedish equivalent (e.g. "deploy", "commit", "pipeline", "embedding", "reranking").
+Everything else gets its established Swedish term, for example: authentication → autentisering, authorization → behörighet, security → säkerhet, library → bibliotek, service → tjänst, search → sökning, evaluation → utvärdering, certificate → certifikat, cost → kostnad, hands-on → praktisk, attacker → angripare, knowledge profile → kunskapsprofil, monitoring → övervakning, scaling → skalning.
+Do not leave English adjectives or nouns inside Swedish compounds ("web security-mekanismer" → "webbsäkerhetsmekanismer"), and do not calque English sentence structure.
+Keep proper names, numbers, code identifiers, markdown and list formatting exactly as given.
+Return the same JSON structure with translated values. Return ONLY the JSON object, no markdown fencing.`,
     messages: [{ role: "user", content: JSON.stringify(texts) }],
   });
 
