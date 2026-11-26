@@ -77,7 +77,7 @@ Output JSON with "en" and "sv" arrays aligned — same slugs, same order. Only s
 
 Rules:
 - Swedish summaries must read natural, not calqued from English.
-- Tool, framework, language, and standard technical names stay in English inside Swedish sentences (React, PostgreSQL, Docker, TypeScript, etc.).
+- In Swedish, keep English only for proper names (React, PostgreSQL, Docker, TypeScript, etc.) and jargon with no commonly used Swedish equivalent (deploy, pipeline). Use established Swedish terms for everything else (autentisering, tjänst, säkerhet, bibliotek), and avoid English words inside Swedish compounds.
 - Do NOT invent facts, tech, or claims not present in the input.
 - Do NOT include a preamble or markdown fences. Output JSON only.
 
