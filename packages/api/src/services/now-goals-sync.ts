@@ -53,9 +53,8 @@ export interface NowGoalsSyncResult {
 }
 
 // Pulls goals from Dossier into the local now_goals table and translates the
-// description field to Swedish. Honours the same filter as the live /now
-// endpoint did before — only active public goals — so the data shown to
-// visitors mirrors what was visible in Dossier at sync time.
+// description field to Swedish. Only active public goals are eligible; of
+// those, featured goals are synced, or all of them when none are featured.
 export async function syncNowGoals(force = false): Promise<NowGoalsSyncResult> {
   const result: NowGoalsSyncResult = {
     synced: 0,
@@ -162,7 +161,7 @@ export async function syncNowGoals(force = false): Promise<NowGoalsSyncResult> {
     }
   }
 
-  // Remove goals no longer in the Dossier active+public set.
+  // Remove goals that are no longer in the synced set.
   if (syncedIds.length > 0) {
     const removed = await db
       .delete(nowGoals)
