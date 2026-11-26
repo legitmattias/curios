@@ -78,7 +78,7 @@
 			key: 'now-goals',
 			title: 'Now goals',
 			description:
-				'Pulls active public goals from Dossier into local DB and translates descriptions to Swedish. Hash cache skips unchanged goals unless force is on.',
+				'Pulls featured active public goals from Dossier (all active goals if none are featured) into local DB and translates descriptions to Swedish. Hash cache skips unchanged goals unless force is on.',
 			cost: 'llm',
 			supportsForce: true,
 			order: 6,
